@@ -12,6 +12,8 @@ cask "notes" do
     strategy :github_latest
   end
 
+  deprecate! date: "2026-12-26", because: :discontinued, replacement_cask: "nkzw-tech/tap/idee"
+
   depends_on arch: :arm64
   depends_on macos: :ventura
 

@@ -13,6 +13,9 @@ jobs:
       - name: Audit cask
         run: |
           brew tap nkzw-tech/tap "$GITHUB_WORKSPACE"
-          brew trust --cask nkzw-tech/tap/codiff
-          brew audit --cask nkzw-tech/tap/codiff
-          brew style --cask nkzw-tech/tap/codiff
+          for cask in codiff idee; do
+            brew trust --cask "nkzw-tech/tap/$cask"
+            brew audit --cask "nkzw-tech/tap/$cask"
+            brew style --cask "nkzw-tech/tap/$cask"
+          done
+          brew style Casks/notes.rb

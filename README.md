@@ -1,22 +1,20 @@
-# Homebrew Tap
+# Nakazawa Tech on Homebrew
 
-Homebrew tap for Codiff and Notes.
-
-## Install
+Install [Idee](https://github.com/nkzw-tech/notes/releases) for Markdown and text files or [Codiff](https://github.com/nkzw-tech/codiff/releases) for Git changes on a Mac with Apple Silicon.
 
 ```sh
+brew install --cask nkzw-tech/tap/idee
 brew install --cask nkzw-tech/tap/codiff
-brew install --cask nkzw-tech/tap/notes
 ```
 
-Or tap the repository first:
+## Moving from Notes to Idee
+
+The Notes cask is deprecated. Idee is currently in beta.
+
+Quit Notes, install Idee and open your existing folder. Choose **Use files as they are** to keep the folder structure. Once you’ve checked your files in Idee, remove the old app.
 
 ```sh
-brew tap nkzw-tech/tap
-brew install --cask codiff
-brew install --cask nkzw-tech/tap/notes
+brew uninstall --cask nkzw-tech/tap/notes
 ```
 
-Codiff is published from https://github.com/nkzw-tech/codiff/releases.
-
-Notes requires macOS 13 or newer on Apple Silicon and is published from https://github.com/nkzw-tech/notes/releases.
+Avoid `--zap` because the apps share local settings.
