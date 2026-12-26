@@ -1,11 +1,11 @@
 cask "idee" do
-  version "1.0.0-beta.0"
-  sha256 "9f6d0969a34cd23417dc1bfa0b7c28ee1851455b38a9edc47652ae9cc0a482d0"
+  version "1.0.0-beta.1"
+  sha256 "49c2e841ea9a073bb72bd8c280a1d92921c7ab02a17821cd4276ca02e115d08a"
 
-  url "https://github.com/nkzw-tech/notes/releases/download/idee-v#{version}/Idee-darwin-arm64-#{version}.zip"
+  url "https://github.com/nkzw-tech/idee/releases/download/idee-v#{version}/Idee-darwin-arm64-#{version}.zip"
   name "Idee"
   desc "Local-first Markdown and text editor"
-  homepage "https://github.com/nkzw-tech/notes"
+  homepage "https://github.com/nkzw-tech/idee"
 
   livecheck do
     url :url
