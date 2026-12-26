@@ -4,11 +4,17 @@ on:
   pull_request:
   push:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
       - name: Audit cask
         run: |
@@ -19,3 +25,12 @@ jobs:
             brew style --cask "nkzw-tech/tap/$cask"
           done
           brew style Casks/notes.rb
+
+      - name: Verify the Idee installation on a clean Mac
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet HEAD^ HEAD -- Casks/idee.rb .github/workflows/test.yml; then exit 0; fi
+          brew install --cask nkzw-tech/tap/idee
+          idee --help
+          codesign --verify --deep --strict /Applications/Idee.app
+          xcrun stapler validate /Applications/Idee.app
