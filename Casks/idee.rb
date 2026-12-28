@@ -1,6 +1,6 @@
 cask "idee" do
-  version "1.0.1-beta.3"
-  sha256 "3beeacf1b2ec908efbfea138b267e9d3c178fdbf8413c971b1ab6adcedde81b7"
+  version "1.1.0"
+  sha256 "43f0e47403770c2d5f563882ad5e56589b3561130eda1360649bcd5a12cb6807"
 
   url "https://github.com/nkzw-tech/idee/releases/download/idee-v#{version}/Idee-darwin-arm64-#{version}.zip"
   name "Idee"
