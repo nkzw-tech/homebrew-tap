@@ -1,6 +1,6 @@
 cask "codiff" do
-  version "2.6.0"
-  sha256 "7c9749caf2b1802fa9d050e4414b01c7b1287cc43b4987bcca62cc9800b7fa19"
+  version "2.6.1"
+  sha256 "68db83d03aa54e39ff1b15a67437cfc863e490a7c9b81006b08ecca239ad21fb"
 
   url "https://github.com/nkzw-tech/codiff/releases/download/v#{version}/Codiff-darwin-arm64-#{version}.zip"
   name "Codiff"
