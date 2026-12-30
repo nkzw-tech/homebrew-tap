@@ -19,7 +19,8 @@ jobs:
       - name: Audit cask
         run: |
           brew tap nkzw-tech/tap "$GITHUB_WORKSPACE"
-          for cask in codiff idee; do
+          for cask in codiff idee gleam; do
+            if [[ "$cask" == gleam && ! -f Casks/gleam.rb ]]; then continue; fi
             brew trust --cask "nkzw-tech/tap/$cask"
             brew audit --cask "nkzw-tech/tap/$cask"
             brew style --cask "nkzw-tech/tap/$cask"
@@ -34,3 +35,12 @@ jobs:
           idee --help
           codesign --verify --deep --strict /Applications/Idee.app
           xcrun stapler validate /Applications/Idee.app
+
+      - name: Verify the Gleam installation on a clean Mac
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('Casks/gleam.rb') != ''
+        run: |
+          if git diff --quiet HEAD^ HEAD -- Casks/gleam.rb .github/workflows/test.yml; then exit 0; fi
+          brew install --cask nkzw-tech/tap/gleam
+          codesign --verify --deep --strict /Applications/Gleam.app
+          xcrun stapler validate /Applications/Gleam.app
+          spctl --assess --type execute /Applications/Gleam.app
