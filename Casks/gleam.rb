@@ -1,6 +1,6 @@
 cask "gleam" do
-  version "1.0.0-beta.2"
-  sha256 "2a5dc62276f156a7bc4dacd6914764cc0032badb82722a048d9deeddab4d9577"
+  version "1.0.0-beta.3"
+  sha256 "1a43640adfb1d996d6e27a8021e4bb11be765ae609676043ceec71a2c5490398"
 
   url "https://github.com/nkzw-tech/gleam/releases/download/v#{version}/Gleam-darwin-arm64-#{version}.zip"
   name "Gleam"
